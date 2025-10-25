@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿链智灵 - 智能科研对话助手</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="assistant">
+    <header id="site-header"></header>
+    <main class="zhiling-page">
+        <section class="zhiling-hero">
+        </section>
+        <section class="zhiling-chat">
+            <div id="zhiling-messages" class="zhiling-messages" aria-live="polite"></div>
+            <form id="zhiling-form" class="zhiling-form">
+                <div id="zhiling-status" class="status-display"></div>
+                <textarea id="zhiling-input" class="zhiling-input" rows="3" placeholder="输入你的问题，例如：帮我梳理这个项目的可行性评估方案"></textarea>
+                <div class="zhiling-form-actions">
+                    <div class="zhiling-form-left">
+                        <div class="control-group">
+                            <label for="zhiling-project-select">聚焦项目：</label>
+                            <select id="zhiling-project-select">
+                                <option value="">全局探索（不指定项目）</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="zhiling-search-toggle">
+                                <span>开启联网搜索</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="zhiling-form-right">
+                        <button type="button" id="zhiling-send-stop" class="btn"><img src="images/send.png" style="width: 15px;"></button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

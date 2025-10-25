@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员控制台 - 青链 GreenLink</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin">
+    <header id="site-header"></header>
+    <main>
+        <section class="section admin-hero">
+            <div class="admin-hero-content">
+                <span class="admin-hero-badge">ADMIN CONSOLE</span>
+                <h1>管理员控制台</h1>
+                <p>查看站点运行情况、管理注册成员与项目，维持社区秩序与数据健康。</p>
+                <div class="admin-hero-meta">
+                    <div>
+                        <span class="admin-hero-label">当前管理员</span>
+                        <strong id="admin-operator-name">-</strong>
+                    </div>
+                    <div>
+                        <span class="admin-hero-label">数据刷新</span>
+                        <strong id="admin-last-refresh">-</strong>
+                    </div>
+                    <button id="admin-refresh-all" class="btn-secondary">刷新全部数据</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading align-left">
+                <span>概览</span>
+                <h2>运行状态总览</h2>
+                <p>实时掌握平台关键指标，快速发现异常趋势。</p>
+            </div>
+            <div class="admin-summary-grid">
+                <div class="admin-summary-card">
+                    <span class="admin-summary-label">注册用户</span>
+                    <strong id="admin-total-users">0</strong>
+                </div>
+                <div class="admin-summary-card">
+                    <span class="admin-summary-label">管理员账号</span>
+                    <strong id="admin-total-admins">0</strong>
+                </div>
+                <div class="admin-summary-card">
+                    <span class="admin-summary-label">项目数量</span>
+                    <strong id="admin-total-projects">0</strong>
+                </div>
+                <div class="admin-summary-card">
+                    <span class="admin-summary-label">平均项目成员数</span>
+                    <strong id="admin-average-team-size">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt">
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <div>
+                        <h3>用户管理</h3>
+                        <p>管理注册账号，快速授予或移除管理员权限，必要时删除违规用户。</p>
+                    </div>
+                    <button id="admin-refresh-users" class="btn-secondary">同步用户</button>
+                </div>
+                <div class="admin-filter-bar">
+                    <input id="admin-user-search" type="search" placeholder="搜索姓名、邮箱或组织...">
+                    <label class="admin-checkbox">
+                        <input id="admin-user-only-admin" type="checkbox">
+                        <span>仅显示管理员</span>
+                    </label>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table" id="admin-user-table">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>邮箱</th>
+                                <th>组织 / 院校</th>
+                                <th>领域</th>
+                                <th>项目数</th>
+                                <th>管理员</th>
+                                <th style="width: 200px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="7" class="admin-table-empty">暂无数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <div>
+                        <h3>项目管理</h3>
+                        <p>查看平台项目进展，必要时关闭或下线异常项目。</p>
+                    </div>
+                    <button id="admin-refresh-projects" class="btn-secondary">同步项目</button>
+                </div>
+                <div class="admin-filter-bar">
+                    <input id="admin-project-search" type="search" placeholder="搜索项目名称或组织...">
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table" id="admin-project-table">
+                        <thead>
+                            <tr>
+                                <th>项目名称</th>
+                                <th>组织</th>
+                                <th>负责人</th>
+                                <th>成员数</th>
+                                <th>进度</th>
+                                <th>更新日期</th>
+                                <th style="width: 180px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="7" class="admin-table-empty">暂无数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 用户编辑 Modal -->
+    <div id="admin-user-modal" class="modal">
+        <div class="modal-content" style="max-width: 640px;">
+            <span class="modal-close" data-close>&times;</span>
+            <div class="modal-header">
+                <h3>编辑成员资料</h3>
+            </div>
+            <form id="admin-user-form" class="form-grid">
+                <div class="form-group">
+                    <label for="admin-user-name">姓名</label>
+                    <input id="admin-user-name" name="name" type="text" placeholder="成员姓名">
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-field">擅长领域</label>
+                    <input id="admin-user-field" name="field" type="text" placeholder="如：人工智能 / 交互设计">
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-organization">组织 / 公司</label>
+                    <input id="admin-user-organization" name="organization" type="text" placeholder="如：青链创新实验室">
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-school">学校 / 院系</label>
+                    <input id="admin-user-school" name="school" type="text" placeholder="如：浙江大学 软件学院">
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-grade">年级 / 身份</label>
+                    <input id="admin-user-grade" name="grade" type="text" placeholder="如：研一 / 大三 / 校友">
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-bio">个人简介</label>
+                    <textarea id="admin-user-bio" name="bio" rows="4" placeholder="成员简介、研究方向或擅长技能"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="admin-user-honors">荣誉记录</label>
+                    <textarea id="admin-user-honors" name="honors" rows="4" placeholder="每行填写一条荣誉记录"></textarea>
+                    <small class="field-hint">将荣誉按行或使用逗号、分号分隔，系统会自动拆分。</small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-cancel>取消</button>
+                    <button type="submit" class="btn">保存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 项目编辑 Modal -->
+    <div id="admin-project-modal" class="modal">
+        <div class="modal-content" style="max-width: 720px;">
+            <span class="modal-close" data-close>&times;</span>
+            <div class="modal-header">
+                <h3>编辑项目信息</h3>
+            </div>
+            <form id="admin-project-form" class="form-grid">
+                <div class="form-group">
+                    <label for="admin-project-title">项目名称 <span class="field-required">*</span></label>
+                    <input id="admin-project-title" name="title" type="text" placeholder="请输入项目名称" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-project-summary">项目摘要</label>
+                    <textarea id="admin-project-summary" name="summary" rows="3" placeholder="项目简要介绍，建议 50-100 字"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="admin-project-description">项目详情</label>
+                    <textarea id="admin-project-description" name="description" rows="6" placeholder="补充项目背景、目标、当前进展等信息"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="admin-project-organization">所属组织 / 团队</label>
+                    <input id="admin-project-organization" name="organization" type="text" placeholder="如：青链创新实验室">
+                </div>
+                <div class="form-group">
+                    <label for="admin-project-progress">当前进度（0-100）</label>
+                    <input id="admin-project-progress" name="progress" type="number" min="0" max="100" step="1" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label for="admin-project-tags">标签</label>
+                    <input id="admin-project-tags" name="tags" type="text" placeholder="使用逗号分隔多个标签">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-cancel>取消</button>
+                    <button type="submit" class="btn">保存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

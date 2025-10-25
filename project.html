@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 - 青链 GreenLink</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="project">
+    <header id="site-header"></header>
+    <main>
+        <section class="detail-banner">
+            <div class="project-detail-card" id="project-detail">
+                <div id="project-cover" class="project-cover"></div>
+                <div class="project-detail-meta">
+                    <h1 id="project-title">项目名称</h1>
+                    <div id="project-tags" class="project-tags"></div>
+                    <div id="project-progress"></div>
+                    <div id="project-owner"></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                        <button id="project-contact-btn" class="btn-secondary" type="button">复制项目联系方式</button>
+                        <button id="project-edit-btn" class="btn-secondary" type="button" style="display: none;">编辑项目进度</button>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <h3>项目简介</h3>
+                    <p id="project-summary">正在载入项目简介，请稍候……</p>
+                </div>
+                <div class="section-card">
+                    <h3>项目详情</h3>
+                    <p id="project-description" style="line-height: 1.8; color: #555;">正在载入项目详情，请稍候……</p>
+                </div>
+                <div class="section-card">
+                    <h3>项目进展时间线</h3>
+                    <ul id="project-timeline" class="timeline-list"></ul>
+                </div>
+                <div class="section-card">
+                    <h3>团队成员</h3>
+                    <div id="project-members" class="cards-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
+
+    <div id="project-edit-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-close>&times;</button>
+            <h3>编辑项目进度</h3>
+            <form>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="project-progress-input">项目进度（0-100）</label>
+                        <input id="project-progress-input" type="number" name="progress" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-summary-input">项目简介</label>
+                        <textarea id="project-summary-input" name="summary" placeholder="更新项目介绍"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-timeline-input">时间线（每行使用"日期→事件"）</label>
+                        <textarea id="project-timeline-input" name="timeline" placeholder="2025-09→原型设计完成"></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 1.8rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn">保存更新</button>
+                    <button type="button" class="btn-secondary" data-close>取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

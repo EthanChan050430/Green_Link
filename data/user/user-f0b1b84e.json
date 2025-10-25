@@ -1,0 +1,24 @@
+{
+  "id": "user-f0b1b84e",
+  "name": "程钰轩",
+  "email": "cyx20050430@163.com",
+  "field": "AI",
+  "bio": "我是傻福",
+  "avatar": "https://i.bobopic.com/small/96831600.jpg",
+  "organization": "澳门城市大学",
+  "school": "澳门城市大学",
+  "grade": "大三",
+  "projects": [],
+  "honors": [
+    {
+      "id": "honor-1761335500660-o3nyr7",
+      "title": "全国大学生傻福精选第一名",
+      "year": "2025",
+      "description": "因为我是个大傻福，所以拿到第一名很正常"
+    }
+  ],
+  "profileVisibility": NaN,
+  "preferredRoles": [],
+  "availability": NaN,
+  "if_admin": 1
+}

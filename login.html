@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 青链 GreenLink</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+    <header id="site-header"></header>
+    <main>
+        <section class="auth-wrapper">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <h1>欢迎回来</h1>
+                    <p class="auth-subtitle">登录青链，继续您的科研协作之旅</p>
+                </div>
+                <!-- <div class="demo-notice">
+                    <strong>💡 体验账号</strong>
+                    <p>邮箱：<code>demo@greenlink.com</code></p>
+                    <p>密码：<code>GreenLink123</code></p>
+                </div> -->
+                <form id="login-form" method="post" action="/api/login">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="login-email">
+                                邮箱 <span class="field-required">*</span>
+                            </label>
+                            <input id="login-email" name="email" type="email" placeholder="请输入您的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">
+                                密码 <span class="field-required">*</span>
+                            </label>
+                            <input id="login-password" name="password" type="password" placeholder="请输入密码" required>
+                            <div class="password-actions">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="remember-me">
+                                    <span>记住我</span>
+                                </label>
+                                <a href="#" class="forgot-password">忘记密码？</a>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="login-message" class="form-message"></p>
+                    <button class="btn" type="submit">
+                        <span>登录</span>
+                    </button>
+                </form>
+                <p class="auth-link">还没有账号？<a href="register.html">立即注册</a></p>
+            </div>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理 - 青链 GreenLink</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard">
+    <header id="site-header"></header>
+    <main>
+        <section class="section">
+            <div class="section-heading" style="text-align: left;">
+                <span>PROJECT MANAGEMENT</span>
+                <h2>我的项目管理中心</h2>
+                <p>管理你创建的所有项目，调整进度，或创建新项目。</p>
+            </div>
+
+            <!-- 项目卡片网格 -->
+            <div id="my-projects-grid" class="projects-grid"></div>
+
+            <!-- 创建新项目按钮 -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <button id="create-project-btn" class="btn">✨ 创建新项目</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 创建项目 Modal -->
+    <div id="create-project-modal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="modal-close" data-close>&times;</span>
+            <div class="modal-header">
+                <h3>创建新项目</h3>
+            </div>
+            <form id="project-create-form" class="form-grid">
+                <div class="form-group">
+                    <label for="project-title">
+                        项目名称 <span class="field-required">*</span>
+                    </label>
+                    <input id="project-title" name="title" type="text" placeholder="为您的项目起一个清晰的名称" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-summary">
+                        项目摘要 <span class="field-required">*</span>
+                        <span id="summary-char-count" style="float: right; color: #999; font-size: 0.85rem;">0/50</span>
+                    </label>
+                    <textarea id="project-summary" name="summary" placeholder="用一句话概括项目的核心价值和目标，至少50字" required minlength="50"></textarea>
+                    <small class="field-hint">简短摘要会显示在项目卡片上，建议50-100字</small>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">
+                        项目详情 <span class="field-required">*</span>
+                        <span id="description-char-count" style="float: right; color: #999; font-size: 0.85rem;">0/100</span>
+                    </label>
+                    <textarea id="project-description" name="description" placeholder="详细描述项目的背景、目标、技术方案、预期成果等，至少100字……" required minlength="100"></textarea>
+                    <small class="field-hint">详细介绍会显示在项目详情页</small>
+                </div>
+                <div class="form-group">
+                    <label for="project-category">
+                        所属领域 <span class="field-required">*</span>
+                    </label>
+                    <input id="project-category" name="category" type="text" placeholder="例如：AI / 教育 / 环保 / VR" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-tags">标签（用逗号分隔）</label>
+                    <input id="project-tags" name="tags" type="text" placeholder="例如：AI, 数据可视化, 校园">
+                    <small class="field-hint">添加关键词标签，方便其他人搜索</small>
+                </div>
+                <div class="form-group">
+                    <label for="project-progress">当前进度（0-100）</label>
+                    <input id="project-progress" name="progress" type="number" min="0" max="100" value="0" placeholder="0">
+                </div>
+                <button class="btn" type="submit">🚀 创建项目</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
