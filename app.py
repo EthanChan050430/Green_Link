@@ -18,7 +18,7 @@ PROJECTS_DIR = os.path.join(DATA_DIR, 'project')
 # 绿链智灵 AI 配置
 
 ZHILING_AI_BASE_URL = os.environ.get('ZHILING_AI_BASE_URL') or 'https://llmapi.paratera.com/v1/chat/completions'  # TODO: 将此地址替换为实际大模型接口地址
-ZHILING_AI_API_KEY = os.environ.get('ZHILING_AI_API_KEY') or 'sk-Na65nBxJvtNa1Ncnzp_QsA'  # TODO: 将此密钥替换为实际大模型密钥
+ZHILING_AI_API_KEY = os.environ.get('ZHILING_AI_API_KEY') or ''  # TODO: 将此密钥替换为实际大模型密钥
 ZHILING_AI_MODEL = os.environ.get('ZHILING_AI_MODEL') or 'GLM-4-Flash' # TODO: 将此模型名称替换为实际使用的模型名称
 ZHILING_SEARCH_ENDPOINT = 'http://chengyuxuan.top:3100/search'
 
